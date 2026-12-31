@@ -3,11 +3,11 @@
 import { ref, watchEffect } from "vue"
 import axios from "axios"
 
-import type { WorkInList } from "../../../../interfaces/work/work-in-list.ts"
+import type { WorkInList } from "../../../../interfaces/work/work-in-list"
 import Statistics from "../../Statistics.vue"
-import { withShowError } from "../../../../utils/with-show-error.ts"
-import { READ_API_BASE } from "../../../../env.ts"
-import type { BasicWork } from "../../../../interfaces/work/basic-work.ts"
+import { withShowError } from "../../../../utils/with-show-error"
+import { READ_API_BASE } from "../../../../env"
+import type { BasicWork } from "../../../../interfaces/work/basic-work"
 
 const props = defineProps<{
     work: BasicWork & Partial<WorkInList>

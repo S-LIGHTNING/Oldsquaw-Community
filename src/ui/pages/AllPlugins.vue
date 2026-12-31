@@ -3,9 +3,9 @@
 import { ref, watchEffect } from "vue"
 import axios from "axios"
 
-import type { PluginInList } from "../../interfaces/plugin/plugin-in-list.ts"
-import { READ_API_BASE } from "../../env.ts"
-import { withShowError } from "../../utils/with-show-error.ts"
+import type { PluginInList } from "../../interfaces/plugin/plugin-in-list"
+import { READ_API_BASE } from "../../env"
+import { withShowError } from "../../utils/with-show-error"
 import PluginList from "../components/Plugin/PluginGrid.vue"
 
 const PAGE_SIZE = 20

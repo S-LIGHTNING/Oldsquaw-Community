@@ -3,12 +3,12 @@
 import { computed, ref, watchEffect } from "vue"
 import { useRoute } from "vue-router"
 
-import type { ForumBoard } from "../../../interfaces/forum/board/forum-board.ts"
+import type { ForumBoard } from "../../../interfaces/forum/board/forum-board"
 import type { ForumPostInList } from "../../../interfaces/forum/post/forum-post-in-list"
 import ForumPostList from "../../components/Forum/Post/ForumPostList.vue"
 import { withShowError } from "../../../utils/with-show-error"
 import axios from "axios"
-import { READ_API_BASE } from "../../../env.ts"
+import { READ_API_BASE } from "../../../env"
 
 const route = useRoute()
 

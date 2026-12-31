@@ -5,15 +5,15 @@ import { computed, watchEffect, ref, useTemplateRef, toRaw, onMounted, onBeforeU
 import axios from "axios"
 
 import Comment from "../../components/Comment/index.vue"
-import type { WorkInDetail } from "../../../interfaces/work/work-in-detail.ts"
-import { READ_API_BASE } from "../../../env.ts"
-import { withShowError } from "../../../utils/with-show-error.ts"
+import type { WorkInDetail } from "../../../interfaces/work/work-in-detail"
+import { READ_API_BASE } from "../../../env"
+import { withShowError } from "../../../utils/with-show-error"
 import UserCard from "../../components/User/UserCard.vue"
-import type { BasicWork } from "../../../interfaces/work/basic-work.ts"
+import type { BasicWork } from "../../../interfaces/work/basic-work"
 import WorkList from "../../components/Work/List/WorkList.vue"
-import { showError } from "../../../utils/show-error.ts"
-import type { User } from "../../../interfaces/user/user.ts"
-import { useInnerWidth } from "../../hooks/use-inner-width.ts"
+import { showError } from "../../../utils/show-error"
+import type { User } from "../../../interfaces/user/user"
+import { useInnerWidth } from "../../hooks/use-inner-width"
 
 const route = useRoute()
 const originalTitle = document.title

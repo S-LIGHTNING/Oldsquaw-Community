@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 
-import type { BasicWork } from "../../../../interfaces/work/basic-work.ts"
-import type { WorkInList } from "../../../../interfaces/work/work-in-list.ts"
+import type { BasicWork } from "../../../../interfaces/work/basic-work"
+import type { WorkInList } from "../../../../interfaces/work/work-in-list"
 import WorkCard from "./WorkCard.vue"
 import WorkLoadingCard from "./WorkLoadingCard.vue"
 

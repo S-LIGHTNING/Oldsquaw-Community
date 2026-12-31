@@ -3,7 +3,7 @@
 import { ref } from "vue"
 import type { VListItem } from "vuetify/components"
 
-import type { PluginType } from "../../../interfaces/plugin/plugin-type.ts"
+import type { PluginType } from "../../../interfaces/plugin/plugin-type"
 import PublishCoCoNextPlugin from "./PublishCoCoNextPlugin.vue"
 
 const TYPE_ITEMS: VListItem["$props"][] = [

@@ -3,7 +3,7 @@
 import { onMounted } from "vue"
 import axios from "axios"
 
-import { READ_API_BASE } from "../../../env.ts"
+import { READ_API_BASE } from "../../../env"
 import { user } from "../../../store/user"
 import LoginDialog, { openLoginDialog } from "../../dialogs/LoginDialog.vue"
 import { withShowError } from "../../../utils/with-show-error"

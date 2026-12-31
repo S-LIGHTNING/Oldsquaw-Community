@@ -5,7 +5,7 @@ import axios from "axios"
 
 import { user } from "../../store/user"
 import { getErrorMessage } from "../../utils/get-error-message"
-import { WRITE_API_BASE } from "../../env.ts"
+import { WRITE_API_BASE } from "../../env"
 import { alert } from "../dialogs/Alert.vue"
 
 const nickname = ref<string>()

@@ -2,11 +2,11 @@
 
 import { onMounted, ref } from "vue"
 
-import type { HomeData } from "../../../interfaces/home-data.ts"
+import type { HomeData } from "../../../interfaces/home-data"
 import HomeSection from "./HomeSection.vue"
-import { withShowError } from "../../../utils/with-show-error.ts"
+import { withShowError } from "../../../utils/with-show-error"
 import axios from "axios"
-import { READ_API_BASE } from "../../../env.ts"
+import { READ_API_BASE } from "../../../env"
 import WorkList from "../../components/Work/Grid/WorkGrid.vue"
 import PluginList from "../../components/Plugin/PluginGrid.vue"
 import ForumPostList from "../../components/Forum/Post/ForumPostList.vue"

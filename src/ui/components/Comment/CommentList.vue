@@ -1,7 +1,7 @@
 <script setup lang="ts">
 
 import type { CommentInList } from "../../../interfaces/comment/comment-in-list"
-import type { User } from "../../../interfaces/user/user.ts"
+import type { User } from "../../../interfaces/user/user"
 import CommentItem from "./CommentItem.vue"
 import CommentLoadingItem from "./CommentLoadingItem.vue"
 

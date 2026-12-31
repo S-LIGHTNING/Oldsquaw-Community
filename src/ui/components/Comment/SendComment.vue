@@ -7,7 +7,7 @@ import type { BasicComment } from "../../../interfaces/comment/basic-comment"
 import type { CommentTarget } from "../../../interfaces/comment/comment-target"
 import { user } from "../../../store/user"
 import { withShowError } from "../../../utils/with-show-error"
-import { WRITE_API_BASE } from "../../../env.ts"
+import { WRITE_API_BASE } from "../../../env"
 import { openLoginDialog } from "../../dialogs/LoginDialog.vue"
 
 const props = defineProps<{

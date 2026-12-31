@@ -1,6 +1,6 @@
 <script setup lang="ts">
 
-import type { ForumBoardInList } from "../../../../interfaces/forum/board/forum-board-in-list.ts"
+import type { ForumBoardInList } from "../../../../interfaces/forum/board/forum-board-in-list"
 import ForumBoardItem from "./ForumBoardItem.vue"
 import ForumBoardLoadingItem from "./ForumBoardLoadingItem.vue"
 

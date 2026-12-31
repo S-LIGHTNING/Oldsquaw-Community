@@ -3,12 +3,12 @@
 import axios from "axios"
 import { watchEffect, ref } from "vue"
 
-import type { ForumPostInList } from "../../../interfaces/forum/post/forum-post-in-list.ts"
-import { withShowError } from "../../../utils/with-show-error.ts"
-import { READ_API_BASE } from "../../../env.ts"
+import type { ForumPostInList } from "../../../interfaces/forum/post/forum-post-in-list"
+import { withShowError } from "../../../utils/with-show-error"
+import { READ_API_BASE } from "../../../env"
 import ForumPostList from "../../components/Forum/Post/ForumPostList.vue"
 import ForumBoardList from "../../components/Forum/Board/ForumBoardList.vue"
-import type { ForumBoardInList } from "../../../interfaces/forum/board/forum-board-in-list.ts"
+import type { ForumBoardInList } from "../../../interfaces/forum/board/forum-board-in-list"
 
 const PAGE_SIZE = 20
 

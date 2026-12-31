@@ -1,7 +1,7 @@
 <script setup lang="ts">
 
-import type { BasicForumPost } from "../../../../interfaces/forum/post/basic-forum-post.ts"
-import type { ForumPostInList } from "../../../../interfaces/forum/post/forum-post-in-list.ts"
+import type { BasicForumPost } from "../../../../interfaces/forum/post/basic-forum-post"
+import type { ForumPostInList } from "../../../../interfaces/forum/post/forum-post-in-list"
 import ForumPostItem from "./ForumPostItem.vue"
 import ForumPostLoadingItem from "./ForumPostLoadingItem.vue"
 

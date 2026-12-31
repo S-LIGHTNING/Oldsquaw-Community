@@ -3,12 +3,12 @@
 import { computed, ref, watchEffect } from "vue"
 import axios from "axios"
 
-import type { ForumPostInList } from "../../../../interfaces/forum/post/forum-post-in-list.ts"
+import type { ForumPostInList } from "../../../../interfaces/forum/post/forum-post-in-list"
 import Statistics from "../../Statistics.vue"
-import { withShowError } from "../../../../utils/with-show-error.ts"
-import { READ_API_BASE } from "../../../../env.ts"
+import { withShowError } from "../../../../utils/with-show-error"
+import { READ_API_BASE } from "../../../../env"
 import Tag from "../../Tag.vue"
-import type { BasicForumPost } from "../../../../interfaces/forum/post/basic-forum-post.ts"
+import type { BasicForumPost } from "../../../../interfaces/forum/post/basic-forum-post"
 import BoardLink from "../Board/BoardLink.vue"
 import DateTime from "../../DateTime.vue"
 

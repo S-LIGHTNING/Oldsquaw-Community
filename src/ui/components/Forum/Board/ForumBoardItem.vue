@@ -1,6 +1,6 @@
 <script setup lang="ts">
 
-import type { ForumBoardInList } from "../../../../interfaces/forum/board/forum-board-in-list.ts"
+import type { ForumBoardInList } from "../../../../interfaces/forum/board/forum-board-in-list"
 import Tag from "../../Tag.vue"
 
 defineProps<{ board: ForumBoardInList }>()

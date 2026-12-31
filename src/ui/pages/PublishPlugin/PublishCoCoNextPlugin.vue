@@ -5,8 +5,9 @@ import axios from "axios"
 
 import { withShowError } from "../../../utils/with-show-error"
 import { alert } from "../../dialogs/Alert.vue"
-import { WRITE_API_BASE } from "../../../env.ts"
-import { uploadFile } from "../../../utils/upload-file.ts"
+import { WRITE_API_BASE } from "../../../env"
+import { uploadFile } from "../../../utils/upload-file"
+import { router } from "../../app/router"
 
 const name = ref("")
 const icon = ref("")
@@ -34,7 +35,7 @@ const publish = withShowError(async () => {
     const indexFile = new File([JSON.stringify(filesURLRecord)], "index.json")
     const link = await uploadFile(indexFile)
     uploadedFilesCount.value++
-    await axios.post(WRITE_API_BASE + "/plugins", {
+    const { id } = (await axios.post(WRITE_API_BASE + "/plugins", {
         name: name.value,
         type: "coco-next-plugin",
         custom_id: customID.value,
@@ -42,9 +43,10 @@ const publish = withShowError(async () => {
         link,
         icon_url: icon.value,
         description: description.value
-    })
-    alert.success("插件发布成功")
+    })).data.data
     loading.value = false
+    await alert.success("插件发布成功")
+    router.push(`/plugin/${id}`)
 })
 
 const setPluginInList = withShowError(async () => {

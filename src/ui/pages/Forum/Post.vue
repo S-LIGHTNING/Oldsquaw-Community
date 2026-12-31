@@ -5,11 +5,12 @@ import { computed, ref, useTemplateRef, watchEffect } from "vue"
 import axios from "axios"
 
 import Comment from "../../components/Comment/index.vue"
-import type { ForumPostInDetail } from "../../../interfaces/forum/post/forum-post-in-detail.ts"
-import { READ_API_BASE } from "../../../env.ts"
+import type { ForumPostInDetail } from "../../../interfaces/forum/post/forum-post-in-detail"
+import { READ_API_BASE } from "../../../env"
 import { withShowError } from "../../../utils/with-show-error"
 import BoardLink from "../../components/Forum/Board/BoardLink.vue"
 import PublicationMeta from "../../components/PublicationMeta.vue"
+import { importDOMPurify } from "../../plugins/dompurify"
 
 const route = useRoute()
 
@@ -22,14 +23,14 @@ watchEffect(withShowError(async () => {
     post.value = (await axios.get(READ_API_BASE + `/posts/${postID.value}`)).data.data
 }))
 
-watchEffect(() => {
+watchEffect(withShowError(async () => {
     const HTMLContentElement = HTMLContentElementRef.value
-    if (HTMLContentElement === null || post.value === undefined) {
+    if (HTMLContentElement === null || post.value === undefined || post.value.content_type !== "html") {
         return
     }
-    const contentDocument = new DOMParser().parseFromString(post.value.content, "text/html")
-    HTMLContentElement.replaceChildren(...contentDocument.body.childNodes)
-})
+    const DOMPurify = await importDOMPurify()
+    HTMLContentElement.innerHTML = DOMPurify.sanitize(post.value.content)
+}))
 
 </script>
 

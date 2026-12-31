@@ -3,9 +3,9 @@
 import { ref, watchEffect } from "vue"
 import axios from "axios"
 
-import type { WorkInList } from "../../../interfaces/work/work-in-list.ts"
-import { READ_API_BASE } from "../../../env.ts"
-import { withShowError } from "../../../utils/with-show-error.ts"
+import type { WorkInList } from "../../../interfaces/work/work-in-list"
+import { READ_API_BASE } from "../../../env"
+import { withShowError } from "../../../utils/with-show-error"
 import WorkList from "../../components/Work/Grid/WorkGrid.vue"
 
 const PAGE_SIZE = 20

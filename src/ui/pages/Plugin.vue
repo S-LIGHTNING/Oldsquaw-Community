@@ -5,12 +5,13 @@ import { computed, watchEffect, ref, useTemplateRef } from "vue"
 import axios from "axios"
 
 import Comment from "../components/Comment/index.vue"
-import type { PluginInDetail } from "../../interfaces/plugin/plugin-in-detail.ts"
+import type { PluginInDetail } from "../../interfaces/plugin/plugin-in-detail"
 import * as URLS from "../../global/urls"
-import { READ_API_BASE } from "../../env.ts"
-import { withShowError } from "../../utils/with-show-error.ts"
-import { URLWithParams } from "../../utils/url-with-params.ts"
+import { READ_API_BASE } from "../../env"
+import { withShowError } from "../../utils/with-show-error"
+import { URLWithParams } from "../../utils/url-with-params"
 import PublicationMeta from "../components/PublicationMeta.vue"
+import { importDOMPurify } from "../plugins/dompurify"
 
 const route = useRoute()
 const originalTitle = document.title
@@ -38,19 +39,19 @@ watchEffect(withShowError(async () => {
         return
     }
     readmeLoading.value = true
-    const markedPromise = import("marked")
     const readmeContentPromise = getReadmeContent(indexLink)
+    const DOMPurifyPromise = importDOMPurify()
+    const markedPromise = import("marked")
     const marked = await markedPromise
-    const readmeContent = await readmeContentPromise
     const renderer = new marked.Renderer()
     const linkRenderer = renderer.link
     renderer.link = (tokens) => {
         const html = linkRenderer.call(renderer, tokens)
         return html.replace(/^<a /, `<a target="_blank" `)
     }
-    const readmeHTML = await marked.parse(readmeContent, { renderer })
-    const readmeDocument = new DOMParser().parseFromString(readmeHTML, "text/html")
-    readmeContentElement.replaceChildren(...readmeDocument.body.childNodes)
+    const readmeHTML = await marked.parse(await readmeContentPromise, { renderer })
+    const DOMPurify = await DOMPurifyPromise
+    readmeContentElement.innerHTML = DOMPurify.sanitize(readmeHTML)
     readmeLoading.value = false
 }))
 

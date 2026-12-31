@@ -6,9 +6,9 @@ import axios from "axios"
 import type { CommentInList } from "../../../interfaces/comment/comment-in-list"
 import { user } from "../../../store/user"
 import { withShowError } from "../../../utils/with-show-error"
-import { WRITE_API_BASE } from "../../../env.ts"
+import { WRITE_API_BASE } from "../../../env"
 import Tag from "../Tag.vue"
-import type { User } from "../../../interfaces/user/user.ts"
+import type { User } from "../../../interfaces/user/user"
 import DateTime from "../DateTime.vue"
 
 const props = defineProps<{

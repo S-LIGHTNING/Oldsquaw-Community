@@ -7,9 +7,9 @@ import type { BasicComment } from "../../../interfaces/comment/basic-comment"
 import type { CommentTarget } from "../../../interfaces/comment/comment-target"
 import type { CommentInList } from "../../../interfaces/comment/comment-in-list"
 import CommentList from "./CommentList.vue"
-import { withShowError } from "../../../utils/with-show-error.ts"
-import { READ_API_BASE } from "../../../env.ts"
-import type { User } from "../../../interfaces/user/user.ts"
+import { withShowError } from "../../../utils/with-show-error"
+import { READ_API_BASE } from "../../../env"
+import type { User } from "../../../interfaces/user/user"
 
 const props = defineProps<{
     targetType: CommentTarget

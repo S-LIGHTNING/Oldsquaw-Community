@@ -6,7 +6,7 @@ import type { BasicComment } from "../../../interfaces/comment/basic-comment"
 import type { CommentTarget } from "../../../interfaces/comment/comment-target"
 import AllComments from "./AllComments.vue"
 import SendComment from "./SendComment.vue"
-import type { User } from "../../../interfaces/user/user.ts"
+import type { User } from "../../../interfaces/user/user"
 
 defineProps<{
     targetType: CommentTarget

@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 
-import type { BasicPlugin } from "../../../interfaces/plugin/basic-plugin.ts"
-import type { PluginInList } from "../../../interfaces/plugin/plugin-in-list.ts"
+import type { BasicPlugin } from "../../../interfaces/plugin/basic-plugin"
+import type { PluginInList } from "../../../interfaces/plugin/plugin-in-list"
 import PluginCard from "./PluginCard.vue"
 import PluginLoadingCard from "./PluginLoadingCard.vue"
 
