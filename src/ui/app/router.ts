@@ -44,14 +44,17 @@ export const routes: RouteRecordRaw[] = [
     { path: "/work/run", component: () => import("../pages/Work/Run.vue") },
     { path: "/forum/post/:id", component: () => import("../pages/Forum/Post.vue") },
     { path: "/forum/board/:id", component: () => import("../pages/Forum/Board.vue") },
-    { path: "/plugin/:id", component: () => import("../pages/Home/index.vue") },
+    { path: "/plugin/:id", component: () => import("../pages/Plugin.vue") },
     { path: "/publish/work", component: () => import("../pages/PublishWork.vue") },
     { path: "/publish/plugin", component: () => import("../pages/PublishPlugin/index.vue") }
 ]
 
 export const router = createRouter({
     history: createWebHistory(),
-    routes
+    routes,
+    scrollBehavior(__to, __from, savedPosition) {
+        return savedPosition ?? { left: 0, top: 0 }
+    }
 })
 
 const originalTitle = document.title

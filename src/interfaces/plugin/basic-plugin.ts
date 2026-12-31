@@ -1,5 +1,6 @@
 import type { PluginType } from "./plugin-type"
 import type { User } from "../user/user"
+import type { DateTime } from "../date-time"
 
 export interface BasicPlugin {
     id: number
@@ -13,5 +14,5 @@ export interface BasicPlugin {
     views: number
     is_featured: number
     status: "published"
-    created_at: string
+    created_at: DateTime
 }

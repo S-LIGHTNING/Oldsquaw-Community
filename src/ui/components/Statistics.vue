@@ -1,10 +1,12 @@
 <script setup lang="ts">
 
-const props = defineProps<{
+export interface StatisticsProps {
     views?: number | null
     thumbUps?: number | null
     comments?: number | null
-}>()
+}
+
+const props = defineProps<StatisticsProps>()
 
 </script>
 

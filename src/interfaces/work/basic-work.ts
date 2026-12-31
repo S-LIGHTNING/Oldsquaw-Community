@@ -1,3 +1,4 @@
+import type { DateTime } from "../date-time"
 import type { User } from "../user/user"
 
 export interface BasicWork {
@@ -11,5 +12,5 @@ export interface BasicWork {
     views: number
     is_featured: number
     status: "published"
-    created_at: string
+    created_at: DateTime
 }

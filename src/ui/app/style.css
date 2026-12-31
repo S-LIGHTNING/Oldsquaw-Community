@@ -1,3 +1,37 @@
 .v-toolbar__content > .v-toolbar-title {
     margin-left: 4px;
 }
+
+.article img {
+    max-width: 100%;
+    height: fit-content;
+    object-fit: contain;
+}
+.article blockquote {
+    margin-inline: 0;
+    padding: 8px;
+    border-left: #6E4FF480 4px solid;
+    background-color: #6E4FF420;
+}
+.article .ql-syntax {
+    box-sizing: border-box;
+    width: 100%;
+    max-height: 512px;
+    padding: 8px 12px 8px;
+    background-color: #F4F4F4;
+    overflow: auto;
+}
+.article table {
+    border-collapse: collapse;
+}
+.article th, .readme-content td {
+    border: solid 1px gray;
+    padding: 4px 8px;
+}
+.article code {
+    background-color: #EEE;
+    padding-inline: 4px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-block: 4px;
+}

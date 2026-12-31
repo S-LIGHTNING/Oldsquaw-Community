@@ -53,11 +53,15 @@ const description = computed(() => {
         <div class="item-bottom">
             <router-link class="user-info" v-if="post.nickname" :to="`/user/${post.user_id}`">
                 <v-avatar class="user-avatar" v-if="post.avatar_url" :image="post.avatar_url" size="x-small" />
-                <v-list-item-title class="user-nickname">{{ post.nickname }}</v-list-item-title>
+                <span class="user-nickname">{{ post.nickname }}</span>
             </router-link>
-            <DateTime class="publish-datetime" :datetime="post.created_at" />
-            <v-spacer v-if="!post.nickname" />
-            <Statistics class="statistics" :views="post.views" :comments />
+            <v-spacer v-if="post.nickname" />
+            <div class="post-info" :class="post.nickname && `has-nickname`">
+                <v-spacer v-if="post.nickname" />
+                <DateTime class="publish-datetime" :datetime="post.created_at" />
+                <v-spacer v-if="!post.nickname" />
+                <Statistics class="statistics" :views="post.views" :comments />
+            </div>
         </div>
     </v-list-item>
 </template>
@@ -66,10 +70,9 @@ const description = computed(() => {
 .item-bottom {
     margin-block: 8px 4px;
     display: flex;
+    flex-wrap: wrap;
 }
 .user-info {
-    width: 0;
-    flex-grow: 1;
     margin-right: 8px;
     display: flex;
     color: inherit;
@@ -82,6 +85,14 @@ const description = computed(() => {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+}
+.post-info {
+    display: flex;
+    width: 100%;
+}
+.post-info.has-nickname {
+    width: fit-content;
+    margin-left: auto;
 }
 .publish-datetime, .statistics {
     flex-shrink: 0;

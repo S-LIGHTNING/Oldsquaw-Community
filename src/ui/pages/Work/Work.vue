@@ -1,7 +1,7 @@
 <script setup lang="ts">
 
 import { useRoute } from "vue-router"
-import { computed, watchEffect, ref, useTemplateRef, toRaw, onUnmounted, onMounted } from "vue"
+import { computed, watchEffect, ref, useTemplateRef, toRaw, onMounted, onBeforeUnmount } from "vue"
 import axios from "axios"
 
 import Comment from "../../components/Comment/index.vue"
@@ -145,10 +145,9 @@ onMounted(() => {
     addEventListener("beforeunload", stop)
 })
 
-onUnmounted(() => {
+onBeforeUnmount(() => {
     removeEventListener("beforeunload", stop)
     stop()
-    document.title = originalTitle
 })
 
 </script>
@@ -192,8 +191,11 @@ onUnmounted(() => {
                 </v-card>
             </div>
             <div class="work-info" v-if="!towColumns">
-                <v-skeleton-loader v-if="!work" type="article" />
-                <v-card class="description" v-if="work" title="简介" :text="work.description" />
+                <v-skeleton-loader class="description" v-if="!work" type="article" />
+                <v-card class="description" v-if="work" title="简介">
+                    <v-card-text v-if="work.description">{{ work.description }}</v-card-text>
+                    <v-card-text class="no-description" v-if="!work.description">简介被作者吃掉了喵~</v-card-text>
+                </v-card>
             </div>
             <v-skeleton-loader class="user-card" v-if="!towColumns && !user" type="list-item-avatar-two-line" />
             <UserCard class="user-card" v-if="!towColumns && user" :user="user" />
@@ -205,7 +207,10 @@ onUnmounted(() => {
             <UserCard class="user-card" v-if="user" :user="user" />
             <div class="work-info">
                 <v-skeleton-loader class="description" v-if="!work" type="article" />
-                <v-card class="description" v-if="work" title="简介" :text="work.description" />
+                <v-card class="description" v-if="work" title="简介">
+                    <v-card-text v-if="work.description">{{ work.description }}</v-card-text>
+                    <v-card-text class="no-description" v-if="!work.description">简介被作者吃掉了喵~</v-card-text>
+                </v-card>
             </div>
             <v-card>
                 <v-card-title>该作者的作品</v-card-title>
@@ -291,5 +296,8 @@ onUnmounted(() => {
 .description {
     min-height: 140px;
     margin-bottom: 16px;
+}
+.no-description {
+    color: gray;
 }
 </style>

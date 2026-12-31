@@ -9,8 +9,7 @@ import type { ForumPostInDetail } from "../../../interfaces/forum/post/forum-pos
 import { READ_API_BASE } from "../../../env.ts"
 import { withShowError } from "../../../utils/with-show-error"
 import BoardLink from "../../components/Forum/Board/BoardLink.vue"
-import Statistics from "../../components/Statistics.vue"
-import DateTime from "../../components/DateTime.vue"
+import PublicationMeta from "../../components/PublicationMeta.vue"
 
 const route = useRoute()
 
@@ -43,16 +42,14 @@ watchEffect(() => {
     <v-sheet class="post-area" v-if="post">
         <BoardLink :board="post" />
         <h2>{{ post.title }}</h2>
-        <div class="meta">
-            <v-avatar :image="post.avatar_url" size="x-small" />
-            <span>{{ post.nickname }}</span>
-            <v-spacer />
-            <DateTime :datetime="post.updated_at" />
-            <Statistics :views="post.views" :comments="commentsCount" />
-        </div>
+        <PublicationMeta
+            :user="post.user"
+            :datetime="post.updated_at"
+            :statistics="{ views: post.views, comments: commentsCount }"
+        />
         <v-divider />
         <p v-if="post.content_type === `text`" v-for="line in post.content.split(`\n`)">{{ line }}</p>
-        <div v-if="post.content_type === `html`" ref="html-content" class="html-content" />
+        <div v-if="post.content_type === `html`" ref="html-content" class="html-content article" />
     </v-sheet>
     <Comment targetType="post" :targetID="postID" :author="post?.user_id" v-model:commentsCount="commentsCount" />
 </template>
@@ -65,37 +62,7 @@ watchEffect(() => {
 h2 {
     margin-block: 4px;
 }
-.meta {
-    display: flex;
-    margin-bottom: 8px;
-    align-items: center;
-}
-.meta>* {
-    margin-right: 8px;
-}
-.meta>*:last-child {
-    margin-right: 0;
-}
 .html-content {
     width: 100%;
-}
-.html-content :deep(img) {
-    max-width: 100%;
-    height: fit-content;
-    object-fit: contain;
-}
-.html-content :deep(blockquote) {
-    margin-inline: 0;
-    padding: 8px 6px 8px 8px;
-    border-left: #6E4FF480 4px solid;
-    background-color: #6E4FF420;
-}
-.html-content :deep(.ql-syntax) {
-    box-sizing: border-box;
-    width: 100%;
-    max-height: 512px;
-    padding: 8px 12px 8px;
-    background-color: #F4F4F4;
-    overflow: auto;
 }
 </style>

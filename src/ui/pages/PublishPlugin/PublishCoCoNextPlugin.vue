@@ -38,6 +38,7 @@ const publish = withShowError(async () => {
         name: name.value,
         type: "coco-next-plugin",
         custom_id: customID.value,
+        version: version.value,
         link,
         icon_url: icon.value,
         description: description.value

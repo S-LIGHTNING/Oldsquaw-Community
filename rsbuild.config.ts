@@ -9,6 +9,7 @@ export default defineConfig({
         open: "http://oldsquaw-community.localhost:3000/",
         proxy: {
             // "/api": "https://ccn.hopex.top"
+            // "/api": "https://oc.slightning.site"
         },
         publicDir: [
             { name: "public" },

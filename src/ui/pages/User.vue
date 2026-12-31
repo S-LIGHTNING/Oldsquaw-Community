@@ -1,6 +1,6 @@
 <script setup lang="ts">
 
-import { computed, onUnmounted, ref, watchEffect } from "vue"
+import { computed, ref, watchEffect } from "vue"
 import axios from "axios"
 
 import { useRoute } from "vue-router"
@@ -35,10 +35,6 @@ watchEffect(withShowError(async () => {
     loading.value = false
     document.title = `${user.value!.nickname} - 用户 - ${originalTitle}`
 }))
-
-onUnmounted(() => {
-    document.title = originalTitle
-})
 
 </script>
 
